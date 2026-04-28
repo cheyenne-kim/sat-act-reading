@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACT / SAT Reading &amp; English Lab</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+.section{display:none}.section.active{display:block;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.choice-btn{transition:all .12s ease;cursor:pointer}
+.choice-btn:hover:not(:disabled){transform:translateY(-1px);border-color:#2563eb!important;background:#eff6ff!important}
+.choice-btn.correct{background:#d1fae5!important;border-color:#10b981!important;color:#065f46!important;font-weight:700}
+.choice-btn.wrong{background:#fee2e2!important;border-color:#ef4444!important;color:#991b1b!important}
+.bar{transition:width .4s cubic-bezier(.4,0,.2,1)}
+.ch:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(15,23,42,.09);transition:all .15s}
+.npill{transition:all .15s}
+u.hl{text-decoration:underline;text-decoration-color:#2563eb;text-decoration-thickness:2px;font-weight:600;color:#1e3a8a}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased" style="font-family:'Inter',system-ui,sans-serif">
+
+<header style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 50%,#134e4a 100%)" class="text-white px-5 py-10">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-4 mb-2">
+      <div class="rounded-2xl p-3" style="background:rgba(255,255,255,.12)">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      </div>
+      <div>
+        <h1 class="text-4xl font-extrabold tracking-tight">ACT / SAT Reading &amp; English Lab</h1>
+        <p class="mt-1 text-lg" style="color:rgba(147,197,253,.9)">70 practice questions · Reading · English/Writing · Score-moving strategy</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+      <div class="rounded-xl p-3 border" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)"><div class="text-xs uppercase tracking-widest font-semibold mb-1" style="color:rgba(147,197,253,.8)">ACT Reading</div><div class="font-bold text-sm">40 min · 36 Q · 4 sets</div></div>
+      <div class="rounded-xl p-3 border" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)"><div class="text-xs uppercase tracking-widest font-semibold mb-1" style="color:rgba(147,197,253,.8)">ACT English</div><div class="font-bold text-sm">45 min · 75 Q · 5 passages</div></div>
+      <div class="rounded-xl p-3 border" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)"><div class="text-xs uppercase tracking-widest font-semibold mb-1" style="color:rgba(147,197,253,.8)">Digital SAT R&amp;W</div><div class="font-bold text-sm">64 min · 54 Q · 2 modules</div></div>
+      <div class="rounded-xl p-3 border" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)"><div class="text-xs uppercase tracking-widest font-semibold mb-1" style="color:rgba(147,197,253,.8)">Practice Drills</div><div class="font-bold text-sm">70 questions total</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+  <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap gap-1.5" id="navPills">
+      <button class="npill px-3.5 py-1.5 rounded-full text-sm font-bold bg-blue-600 text-white border border-blue-600" data-section="overview">Overview</button>
+      <button class="npill px-3.5 py-1.5 rounded-full text-sm font-bold border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-700" data-section="act">ACT Reading</button>
+      <button class="npill px-3.5 py-1.5 rounded-full text-sm font-bold border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-700" data-section="sat">SAT Reading</button>
+      <button class="npill px-3.5 py-1.5 rounded-full text-sm font-bold border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-700" data-section="english">English/Writing</button>
+      <button class="npill px-3.5 py-1.5 rounded-full text-sm font-bold border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-700" data-section="strategies">Strategies</button>
+      <button class="npill px-3.5 py-1.5 rounded-full text-sm font-bold border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-700" data-section="practice">Practice Lab</button>
+    </div>
+    <button id="resetBtn" class="npill px-3.5 py-1.5 rounded-full text-sm font-bold border border-slate-200 text-slate-500 hover:border-red-400 hover:text-red-600">Reset</button>
+  </div>
+</nav>
+
+<main class="max-w-5xl mx-auto px-4 py-7 space-y-5">
+
+<!-- ═══ OVERVIEW ═══ -->
+<section class="section active" id="overview">
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 ch">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Start Here</p>
+      <h2 class="text-xl font-extrabold text-slate-900 mb-3">What Actually Improves Scores</h2>
+      <p class="text-slate-600 text-sm leading-relaxed mb-4">You don't need more advice about "reading carefully." You need better <strong>pattern recognition</strong>. High scorers know what the test is actually asking — and what makes a wrong answer wrong.</p>
+      <div class="space-y-2.5">
+        <div class="border-l-4 border-blue-500 pl-3 py-0.5"><p class="font-bold text-sm text-slate-800">1. Read for structure, not decoration.</p><p class="text-xs text-slate-500 mt-0.5">Track the author's move: setup → turn → evidence → conclusion.</p></div>
+        <div class="border-l-4 border-blue-500 pl-3 py-0.5"><p class="font-bold text-sm text-slate-800">2. Force every answer to earn itself.</p><p class="text-xs text-slate-500 mt-0.5">The right answer must be supported by the text, not just plausible.</p></div>
+        <div class="border-l-4 border-blue-500 pl-3 py-0.5"><p class="font-bold text-sm text-slate-800">3. Learn your favorite trap.</p><p class="text-xs text-slate-500 mt-0.5">Most students miss the same 1–2 question types repeatedly.</p></div>
+        <div class="border-l-4 border-blue-500 pl-3 py-0.5"><p class="font-bold text-sm text-slate-800">4. Build speed after accuracy.</p><p class="text-xs text-slate-500 mt-0.5">Fast guessing hardens bad habits. Clean logic comes first.</p></div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 ch">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Self-Diagnosis</p>
+      <h2 class="text-xl font-extrabold text-slate-900 mb-4">Where You're Leaking Points</h2>
+      <div class="space-y-2.5">
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><p class="font-bold text-sm text-slate-800 mb-0.5">Miss main idea questions</p><p class="text-xs text-slate-500">Reading sentence-by-sentence instead of tracking paragraph purpose.</p></div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><p class="font-bold text-sm text-slate-800 mb-0.5">Miss inference questions</p><p class="text-xs text-slate-500">Rewarding answers that sound smart instead of staying tethered to the text.</p></div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><p class="font-bold text-sm text-slate-800 mb-0.5">Run out of time</p><p class="text-xs text-slate-500">Too long in local confusion. Mark, move, return later.</p></div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><p class="font-bold text-sm text-slate-800 mb-0.5">Miss English grammar questions</p><p class="text-xs text-slate-500">The rules are finite and learnable — every English miss is a knowledge gap you can close.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 ch">
+      <div class="flex items-center gap-2 mb-3"><span class="bg-blue-100 text-blue-700 rounded-full px-3 py-1 text-xs font-extrabold">ACT</span><h2 class="text-lg font-extrabold text-slate-900">Endurance + Pacing</h2></div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-3">The ACT feels like a marathon. Four passage sets for reading, five for English. You need a repeatable routine that keeps the same calm logic all the way through.</p>
+      <div class="space-y-1.5 text-sm text-slate-600">
+        <div class="flex gap-2"><span class="text-blue-500 font-bold">→</span><p>9 min per reading set, 9 min per English passage</p></div>
+        <div class="flex gap-2"><span class="text-blue-500 font-bold">→</span><p>Questions often follow passage order — use it</p></div>
+        <div class="flex gap-2"><span class="text-blue-500 font-bold">→</span><p>No guessing penalty — fill every bubble</p></div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 ch">
+      <div class="flex items-center gap-2 mb-3"><span class="bg-teal-100 text-teal-700 rounded-full px-3 py-1 text-xs font-extrabold">SAT</span><h2 class="text-lg font-extrabold text-slate-900">Rapid-Fire Precision</h2></div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-3">One short passage, one question, move. Your speed comes from fast type recognition — not speed-reading. Two adaptive modules shape your score range.</p>
+      <div class="space-y-1.5 text-sm text-slate-600">
+        <div class="flex gap-2"><span class="text-teal-500 font-bold">→</span><p>Classify the question type within 5 seconds</p></div>
+        <div class="flex gap-2"><span class="text-teal-500 font-bold">→</span><p>~70 seconds per question average</p></div>
+        <div class="flex gap-2"><span class="text-teal-500 font-bold">→</span><p>Use the digital review/flag feature — it's an advantage</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+    <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-3">4-Week Blueprint</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-blue-50 border border-blue-100 rounded-xl p-4"><p class="text-blue-700 font-extrabold text-xs uppercase tracking-widest mb-1">Week 1</p><p class="font-bold text-slate-800 text-sm mb-1">Diagnose</p><p class="text-xs text-slate-500 leading-relaxed">Timed practice section. Label every miss by type.</p></div>
+      <div class="bg-teal-50 border border-teal-100 rounded-xl p-4"><p class="text-teal-700 font-extrabold text-xs uppercase tracking-widest mb-1">Week 2</p><p class="font-bold text-slate-800 text-sm mb-1">Drill Weaknesses</p><p class="text-xs text-slate-500 leading-relaxed">15–20 questions of your worst type only. Write a line for every miss.</p></div>
+      <div class="bg-purple-50 border border-purple-100 rounded-xl p-4"><p class="text-purple-700 font-extrabold text-xs uppercase tracking-widest mb-1">Week 3</p><p class="font-bold text-slate-800 text-sm mb-1">Full Timed Practice</p><p class="text-xs text-slate-500 leading-relaxed">Simulate test conditions. Track per-set and per-question time.</p></div>
+      <div class="bg-orange-50 border border-orange-100 rounded-xl p-4"><p class="text-orange-700 font-extrabold text-xs uppercase tracking-widest mb-1">Week 4</p><p class="font-bold text-slate-800 text-sm mb-1">Review &amp; Lock In</p><p class="text-xs text-slate-500 leading-relaxed">Return to all misses. Explain wrong answers aloud.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACT READING ═══ -->
+<section class="section" id="act">
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">ACT Reading</p>
+      <h2 class="text-xl font-extrabold text-slate-900 mb-3">Format &amp; Approach</h2>
+      <div class="flex flex-wrap gap-2 mb-4"><span class="bg-blue-100 text-blue-700 rounded-full px-3 py-1 text-xs font-bold">40 min</span><span class="bg-blue-100 text-blue-700 rounded-full px-3 py-1 text-xs font-bold">36 questions</span><span class="bg-green-100 text-green-700 rounded-full px-3 py-1 text-xs font-bold">4 passage sets</span><span class="bg-orange-100 text-orange-700 rounded-full px-3 py-1 text-xs font-bold">~9 min per set</span></div>
+      <div class="space-y-2.5">
+        <div class="border-l-4 border-blue-500 pl-3 py-0.5"><p class="font-bold text-sm">0:00–1:45 · Read for structure</p><p class="text-xs text-slate-500 mt-0.5">Intro, shifts, author attitude, final claim. Track moves, not details.</p></div>
+        <div class="border-l-4 border-blue-500 pl-3 py-0.5"><p class="font-bold text-sm">1:45–6:45 · Work questions in order</p><p class="text-xs text-slate-500 mt-0.5">ACT questions often follow passage order — use that structure.</p></div>
+        <div class="border-l-4 border-blue-500 pl-3 py-0.5"><p class="font-bold text-sm">6:45–8:30 · Return to flagged items</p><p class="text-xs text-slate-500 mt-0.5">Come back with fewer options alive and clearer sense of the main point.</p></div>
+        <div class="border-l-4 border-blue-500 pl-3 py-0.5"><p class="font-bold text-sm">8:30–9:00 · Commit and move</p><p class="text-xs text-slate-500 mt-0.5">Best guess, bubble it, go. No penalty for wrong answers.</p></div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">The Four Passage Types</p>
+      <div class="space-y-3">
+        <div class="bg-purple-50 border border-purple-100 rounded-xl p-4"><p class="font-extrabold text-xs text-purple-700 uppercase tracking-widest mb-1">Literary Narrative</p><p class="text-xs text-slate-600 leading-relaxed">Fiction or memoir. Track character relationships, emotional shifts, narrator attitude. Inference questions hinge on a single word or phrase.</p></div>
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-4"><p class="font-extrabold text-xs text-blue-700 uppercase tracking-widest mb-1">Social Science</p><p class="text-xs text-slate-600 leading-relaxed">History, psych, economics. Track central argument and how evidence supports it. Sometimes two perspectives — note agreements and tensions.</p></div>
+        <div class="bg-amber-50 border border-amber-100 rounded-xl p-4"><p class="font-extrabold text-xs text-amber-700 uppercase tracking-widest mb-1">Humanities</p><p class="text-xs text-slate-600 leading-relaxed">Art, music, biography. Author opinion and aesthetic judgment are central. Watch evaluative language: "significant," "flawed," "underappreciated."</p></div>
+        <div class="bg-green-50 border border-green-100 rounded-xl p-4"><p class="font-extrabold text-xs text-green-700 uppercase tracking-widest mb-1">Natural Science</p><p class="text-xs text-slate-600 leading-relaxed">Biology, physics, chemistry. Focus on hypothesis, evidence, methodology. Most detail-dense — consider reading questions first.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 ch"><p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Main Idea / Function</p><p class="text-sm text-slate-600 leading-relaxed">Look for the job of each paragraph: introduce, contrast, supply evidence, shift tone. The right answer describes purpose, not a detail.</p><div class="mt-3 bg-red-50 border border-red-100 rounded-lg p-2.5"><p class="text-xs font-bold text-red-700">Trap:</p><p class="text-xs text-red-600 mt-0.5">Matches a detail but misses the purpose.</p></div></div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 ch"><p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Detail / Evidence</p><p class="text-sm text-slate-600 leading-relaxed">Go back to the passage. Don't answer from memory. Wrong answers distort one word, swap scope, or flip direction.</p><div class="mt-3 bg-red-50 border border-red-100 rounded-lg p-2.5"><p class="text-xs font-bold text-red-700">Trap:</p><p class="text-xs text-red-600 mt-0.5">Correct topic, wrong claim about it.</p></div></div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 ch"><p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Inference</p><p class="text-sm text-slate-600 leading-relaxed">Right answer sounds modest. Wrong answer sounds dramatic, absolute, or more confident than the author. One step only.</p><div class="mt-3 bg-red-50 border border-red-100 rounded-lg p-2.5"><p class="text-xs font-bold text-red-700">Trap:</p><p class="text-xs text-red-600 mt-0.5">Plausible but goes further than text allows.</p></div></div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 ch"><p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Tone / Vocab</p><p class="text-sm text-slate-600 leading-relaxed">Check surrounding sentences for contrast/similarity signals. Contextual meaning beats dictionary definition. Substitute each choice back in.</p><div class="mt-3 bg-red-50 border border-red-100 rounded-lg p-2.5"><p class="text-xs font-bold text-red-700">Trap:</p><p class="text-xs text-red-600 mt-0.5">Common definition that doesn't fit this context.</p></div></div>
+  </div>
+</section>
+
+<!-- ═══ SAT READING ═══ -->
+<section class="section" id="sat">
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Digital SAT R&amp;W</p>
+      <h2 class="text-xl font-extrabold text-slate-900 mb-3">Format &amp; Approach</h2>
+      <div class="flex flex-wrap gap-2 mb-4"><span class="bg-teal-100 text-teal-700 rounded-full px-3 py-1 text-xs font-bold">64 min total</span><span class="bg-teal-100 text-teal-700 rounded-full px-3 py-1 text-xs font-bold">54 Q</span><span class="bg-blue-100 text-blue-700 rounded-full px-3 py-1 text-xs font-bold">2 adaptive modules</span><span class="bg-orange-100 text-orange-700 rounded-full px-3 py-1 text-xs font-bold">~70 sec/Q</span></div>
+      <div class="space-y-2.5">
+        <div class="border-l-4 border-teal-500 pl-3 py-0.5"><p class="font-bold text-sm">First pass · Take clean points fast</p><p class="text-xs text-slate-500 mt-0.5">Don't donate energy to one stubborn item before banking easier ones.</p></div>
+        <div class="border-l-4 border-teal-500 pl-3 py-0.5"><p class="font-bold text-sm">Second pass · Flag review</p><p class="text-xs text-slate-500 mt-0.5">Compare final two choices against the passage line by line.</p></div>
+        <div class="border-l-4 border-teal-500 pl-3 py-0.5"><p class="font-bold text-sm">Final 2 min · Prefer specific over abstract</p><p class="text-xs text-slate-500 mt-0.5">Text-supported modest answer beats flashy conclusion.</p></div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">The Four Domains</p>
+      <div class="space-y-2">
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-3"><p class="font-extrabold text-xs text-blue-700 uppercase tracking-widest">Information and Ideas (~26%)</p><p class="text-xs text-slate-600 mt-1">Main idea, evidence, inference, data. The question tests what the passage is truly committed to.</p></div>
+        <div class="bg-purple-50 border border-purple-100 rounded-xl p-3"><p class="font-extrabold text-xs text-purple-700 uppercase tracking-widest">Craft and Structure (~28%)</p><p class="text-xs text-slate-600 mt-1">Words in context, tone, purpose, rhetorical effect. These reward attention to why a phrase was chosen.</p></div>
+        <div class="bg-green-50 border border-green-100 rounded-xl p-3"><p class="font-extrabold text-xs text-green-700 uppercase tracking-widest">Expression of Ideas (~20%)</p><p class="text-xs text-slate-600 mt-1">Transitions, synthesis, sentence placement. Understand the logical relationship, then choose.</p></div>
+        <div class="bg-orange-50 border border-orange-100 rounded-xl p-3"><p class="font-extrabold text-xs text-orange-700 uppercase tracking-widest">Standard English Conventions (~26%)</p><p class="text-xs text-slate-600 mt-1">Punctuation, agreement, sentence structure. Grammar is easier when you understand sentence meaning.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ENGLISH / WRITING ═══ -->
+<section class="section" id="english">
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">ACT English</p>
+      <h2 class="text-xl font-extrabold text-slate-900 mb-3">Format &amp; Approach</h2>
+      <div class="flex flex-wrap gap-2 mb-4"><span class="bg-blue-100 text-blue-700 rounded-full px-3 py-1 text-xs font-bold">45 min</span><span class="bg-blue-100 text-blue-700 rounded-full px-3 py-1 text-xs font-bold">75 questions</span><span class="bg-green-100 text-green-700 rounded-full px-3 py-1 text-xs font-bold">5 passages</span><span class="bg-orange-100 text-orange-700 rounded-full px-3 py-1 text-xs font-bold">~9 min per passage</span></div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-4">Each passage has underlined portions. You choose the best version of each underlined portion, or decide whether to add/delete/move a sentence. About 40% of questions test Usage/Mechanics; about 35% test Rhetorical Skills.</p>
+      <div class="space-y-2">
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><p class="font-bold text-sm mb-0.5">Usage/Mechanics (40%)</p><p class="text-xs text-slate-500">Punctuation, grammar, sentence structure, verb tense, pronouns</p></div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><p class="font-bold text-sm mb-0.5">Rhetorical Skills (35%)</p><p class="text-xs text-slate-500">Strategy, organization, style — adding/cutting sentences, transitions, word choice</p></div>
+        <div class="bg-blue-50 rounded-xl p-3 border border-blue-100"><p class="font-bold text-sm text-blue-800 mb-0.5">The NO CHANGE option</p><p class="text-xs text-blue-700">Always consider it seriously. About 25% of correct answers on ACT English are NO CHANGE.</p></div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">SAT Writing (Conventions)</p>
+      <h2 class="text-xl font-extrabold text-slate-900 mb-3">Format &amp; Approach</h2>
+      <div class="flex flex-wrap gap-2 mb-4"><span class="bg-teal-100 text-teal-700 rounded-full px-3 py-1 text-xs font-bold">Integrated with R&amp;W</span><span class="bg-teal-100 text-teal-700 rounded-full px-3 py-1 text-xs font-bold">~14 Q per module</span><span class="bg-orange-100 text-orange-700 rounded-full px-3 py-1 text-xs font-bold">~26% of score</span></div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-4">SAT writing questions appear throughout the R&amp;W module. Each short passage has one question — often asking which choice completes the text with the correct grammar or punctuation. The key: understand what each sentence is doing before picking punctuation.</p>
+      <div class="space-y-2">
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><p class="font-bold text-sm mb-0.5">Boundaries &amp; Punctuation</p><p class="text-xs text-slate-500">Semicolons, colons, commas, dashes — test whether clauses are independent</p></div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><p class="font-bold text-sm mb-0.5">Agreement &amp; Reference</p><p class="text-xs text-slate-500">Subject-verb, pronoun-antecedent, verb tense — find the true subject</p></div>
+        <div class="bg-teal-50 rounded-xl p-3 border border-teal-100"><p class="font-bold text-sm text-teal-800 mb-0.5">Concision principle</p><p class="text-xs text-teal-700">When two choices are both grammatically correct, the shorter/cleaner one is almost always right on the SAT.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grammar rules -->
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+    <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-3">High-Frequency Grammar Rules</p>
+    <h2 class="text-xl font-extrabold text-slate-900 mb-5">The Rules That Show Up Most Often</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="bg-red-50 border border-red-100 rounded-xl p-4"><p class="font-extrabold text-sm text-red-700 mb-2">Commas &amp; Independent Clauses</p><ul class="text-xs text-slate-700 space-y-1"><li>• Two independent clauses → semicolon, period, or comma + FANBOYS</li><li>• Comma alone = comma splice (wrong)</li><li>• Introductory phrase → comma before main clause</li><li>• Nonessential clause → commas on both sides</li></ul></div>
+      <div class="bg-blue-50 border border-blue-100 rounded-xl p-4"><p class="font-extrabold text-sm text-blue-700 mb-2">Subject-Verb Agreement</p><ul class="text-xs text-slate-700 space-y-1"><li>• Find the real subject — ignore intervening phrases</li><li>• "The group of students <u>was</u>" (singular)</li><li>• "Either/or" → verb agrees with closer subject</li><li>• Collective nouns (team, committee) → usually singular</li></ul></div>
+      <div class="bg-green-50 border border-green-100 rounded-xl p-4"><p class="font-extrabold text-sm text-green-700 mb-2">Pronouns</p><ul class="text-xs text-slate-700 space-y-1"><li>• its = possessive; it's = it is</li><li>• their = possessive; they're = they are; there = place</li><li>• who = subject; whom = object</li><li>• Ambiguous pronouns: if unclear who "he" means, use the name</li></ul></div>
+      <div class="bg-purple-50 border border-purple-100 rounded-xl p-4"><p class="font-extrabold text-sm text-purple-700 mb-2">Colons &amp; Semicolons</p><ul class="text-xs text-slate-700 space-y-1"><li>• Colon: independent clause + list or explanation</li><li>• Semicolon: independent clause + independent clause</li><li>• Dash: same as colon, but more informal/emphatic</li><li>• Never use a colon after a verb or preposition</li></ul></div>
+      <div class="bg-amber-50 border border-amber-100 rounded-xl p-4"><p class="font-extrabold text-sm text-amber-700 mb-2">Modifiers</p><ul class="text-xs text-slate-700 space-y-1"><li>• Introductory modifier must describe the subject that immediately follows</li><li>• "Running late, <del>the bus</del> was missed" → dangling modifier</li><li>• Fix: make the person who was running late the subject</li><li>• Misplaced modifiers create unintended meanings</li></ul></div>
+      <div class="bg-teal-50 border border-teal-100 rounded-xl p-4"><p class="font-extrabold text-sm text-teal-700 mb-2">Parallel Structure</p><ul class="text-xs text-slate-700 space-y-1"><li>• Items in a list must match grammatical form</li><li>• "to run, to jump, and <del>swimming</del>" → to swim</li><li>• Check correlative pairs: both/and, either/or, not only/but also</li><li>• Parallel structure spans comparisons too: X is better than Y doing Z</li></ul></div>
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-3 gap-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 ch"><p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Transitions</p><p class="text-sm text-slate-600 leading-relaxed mb-3">Identify the logical relationship first, then pick the word that signals it.</p><div class="space-y-1 text-xs"><div class="flex gap-2"><span class="font-bold text-blue-600">Contrast:</span><span class="text-slate-600">however, nevertheless, although, despite, yet, but</span></div><div class="flex gap-2"><span class="font-bold text-green-600">Addition:</span><span class="text-slate-600">furthermore, moreover, in addition, also</span></div><div class="flex gap-2"><span class="font-bold text-orange-600">Cause:</span><span class="text-slate-600">therefore, thus, consequently, as a result</span></div><div class="flex gap-2"><span class="font-bold text-purple-600">Example:</span><span class="text-slate-600">for instance, for example, specifically</span></div></div></div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 ch"><p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Rhetorical Skills (ACT)</p><p class="text-sm text-slate-600 leading-relaxed mb-3">ACT asks whether to add/delete/move sentences. Always ask:</p><div class="space-y-1.5"><div class="border-l-3 border-blue-400 pl-2 text-xs text-slate-600 border-l-2"><strong>Adding:</strong> Does it support the paragraph's specific focus?</div><div class="border-l-2 border-blue-400 pl-2 text-xs text-slate-600"><strong>Deleting:</strong> Is it redundant or off-topic?</div><div class="border-l-2 border-blue-400 pl-2 text-xs text-slate-600"><strong>Placement:</strong> Does it flow logically from what came before?</div></div></div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 ch"><p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Commonly Confused Words</p><div class="space-y-1 text-xs text-slate-600"><div><strong class="text-slate-800">affect</strong> (verb) vs. <strong class="text-slate-800">effect</strong> (noun)</div><div><strong class="text-slate-800">fewer</strong> (countable) vs. <strong class="text-slate-800">less</strong> (uncountable)</div><div><strong class="text-slate-800">who</strong> (subject) vs. <strong class="text-slate-800">whom</strong> (object)</div><div><strong class="text-slate-800">that</strong> (essential) vs. <strong class="text-slate-800">which</strong> (nonessential)</div><div><strong class="text-slate-800">lay</strong> (place something) vs. <strong class="text-slate-800">lie</strong> (recline)</div><div><strong class="text-slate-800">principle</strong> (rule) vs. <strong class="text-slate-800">principal</strong> (main/head)</div><div><strong class="text-slate-800">among</strong> (3+) vs. <strong class="text-slate-800">between</strong> (2)</div></div></div>
+  </div>
+</section>
+
+<!-- ═══ STRATEGIES ═══ -->
+<section class="section" id="strategies">
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+    <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Core Technique</p>
+    <h2 class="text-xl font-extrabold text-slate-900 mb-2">Process of Elimination (POE)</h2>
+    <p class="text-sm text-slate-600 leading-relaxed mb-5">Every wrong answer is wrong for a specific, provable reason. Eliminating three is often easier than positively identifying one cold. Cross out what you can prove wrong; choose what survives.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="rounded-xl p-4 border bg-red-50 border-red-100"><p class="font-extrabold text-sm text-red-700 mb-1">1. Too Extreme</p><p class="text-xs text-slate-700 leading-relaxed">Uses absolute words: <em>always, never, only, all, impossible</em>. Most passages make qualified claims. Flag any absolute.</p></div>
+      <div class="rounded-xl p-4 border bg-orange-50 border-orange-100"><p class="font-extrabold text-sm text-orange-700 mb-1">2. Out of Scope</p><p class="text-xs text-slate-700 leading-relaxed">Mentions a related topic the passage never addresses. True in the real world ≠ supported by this passage.</p></div>
+      <div class="rounded-xl p-4 border bg-yellow-50 border-yellow-100"><p class="font-extrabold text-sm text-yellow-700 mb-1">3. Half Right / Half Wrong</p><p class="text-xs text-slate-700 leading-relaxed">First part matches, second part doesn't. Read the whole answer before choosing — the trap is in the second half.</p></div>
+      <div class="rounded-xl p-4 border bg-green-50 border-green-100"><p class="font-extrabold text-sm text-green-700 mb-1">4. Reversal</p><p class="text-xs text-slate-700 leading-relaxed">Flips the logical relationship. If A causes B, the wrong answer says B causes A. Check the direction.</p></div>
+      <div class="rounded-xl p-4 border bg-blue-50 border-blue-100"><p class="font-extrabold text-sm text-blue-700 mb-1">5. Distortion</p><p class="text-xs text-slate-700 leading-relaxed">Lifts a word from the passage but changes its scope. "Some researchers" becomes "all scientists." Watch for scope creep.</p></div>
+      <div class="rounded-xl p-4 border bg-purple-50 border-purple-100"><p class="font-extrabold text-sm text-purple-700 mb-1">6. Sounds Smart, Unsupported</p><p class="text-xs text-slate-700 leading-relaxed">Plausible-sounding conclusion not grounded in the text. Common on inference and tone. Ask: where does it say this?</p></div>
+    </div>
+  </div>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Active Reading</p>
+      <h2 class="text-lg font-extrabold text-slate-900 mb-3">Track Moves, Not Facts</h2>
+      <p class="text-sm text-slate-600 mb-3">Ask one question per paragraph: <span class="font-bold italic">"What is this paragraph doing?"</span></p>
+      <div class="space-y-2 text-sm text-slate-600">
+        <div class="flex gap-2"><span class="text-blue-500 font-bold">→</span><p><strong>Shift words:</strong> however, but, yet, nevertheless, despite, although</p></div>
+        <div class="flex gap-2"><span class="text-blue-500 font-bold">→</span><p><strong>Main claim:</strong> usually in first or last paragraph</p></div>
+        <div class="flex gap-2"><span class="text-blue-500 font-bold">→</span><p><strong>Tone words:</strong> surprisingly, unfortunately, remarkably, merely</p></div>
+        <div class="flex gap-2"><span class="text-blue-500 font-bold">→</span><p><strong>Don't over-annotate</strong> — 2–3 mental notes per passage is enough</p></div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Time Management</p>
+      <h2 class="text-lg font-extrabold text-slate-900 mb-3">The Skip &amp; Flag System</h2>
+      <div class="space-y-2.5">
+        <div class="border-l-4 border-orange-400 pl-3"><p class="font-bold text-sm">Stuck after 60 seconds?</p><p class="text-xs text-slate-500 mt-0.5">Eliminate, mark best guess, move. Never leave blank on ACT (no penalty).</p></div>
+        <div class="border-l-4 border-orange-400 pl-3"><p class="font-bold text-sm">Don't change without a reason</p><p class="text-xs text-slate-500 mt-0.5">New evidence = change it. Just anxious = don't.</p></div>
+        <div class="border-l-4 border-orange-400 pl-3"><p class="font-bold text-sm">Benchmark your pace</p><p class="text-xs text-slate-500 mt-0.5">ACT: after each set. SAT: at the halfway mark. Adjust early.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRACTICE LAB ═══ -->
+<section class="section" id="practice">
+  <div class="flex flex-col lg:flex-row gap-5 items-start">
+    <aside class="lg:w-64 flex-shrink-0 lg:sticky lg:top-16 space-y-4">
+      <div class="rounded-2xl p-5 text-white" style="background:linear-gradient(135deg,#0f172a,#1e3a8a)">
+        <p class="text-xs uppercase tracking-widest font-bold mb-1" style="color:rgba(147,197,253,.8)">Score</p>
+        <p class="text-4xl font-extrabold mb-0.5" id="scoreStat">0 / 70</p>
+        <p class="text-xs mb-3" style="color:rgba(255,255,255,.7)" id="modeLabel">0 answered</p>
+        <div class="h-2 rounded-full" style="background:rgba(255,255,255,.15)"><div class="bar h-2 rounded-full" style="background:linear-gradient(90deg,#3b82f6,#0d9488);width:0%" id="meterFill"></div></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">By Category</p>
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between"><span class="text-slate-600">ACT Reading</span><span class="font-bold" id="actRStat">0/20</span></div>
+          <div class="flex justify-between"><span class="text-slate-600">SAT Reading</span><span class="font-bold" id="satRStat">0/20</span></div>
+          <div class="flex justify-between"><span class="text-slate-600">ACT English</span><span class="font-bold" id="actEStat">0/15</span></div>
+          <div class="flex justify-between"><span class="text-slate-600">SAT Writing</span><span class="font-bold" id="satEStat">0/15</span></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Timer</p>
+        <p class="text-3xl font-extrabold tabular-nums mb-2" id="timerDisplay">9:00</p>
+        <div class="flex gap-1.5 flex-wrap mb-2">
+          <button id="timerStart" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white hover:bg-blue-700">Start</button>
+          <button id="timerReset" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 text-slate-600 hover:border-slate-400">Reset</button>
+        </div>
+        <select id="timerPreset" class="w-full px-2 py-1.5 rounded-lg text-xs font-bold border border-slate-200 text-slate-600 bg-white">
+          <option value="540">9 min (ACT passage)</option><option value="420">7 min</option><option value="300">5 min</option><option value="70">70 sec (SAT Q)</option>
+        </select>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-2">Filter</p>
+        <div class="flex flex-wrap gap-1.5 mb-3" id="filterBtns">
+          <button class="fp px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600 text-white border border-blue-600" data-filter="all">All (70)</button>
+          <button class="fp px-2.5 py-1 rounded-full text-xs font-bold border border-slate-200 text-slate-600" data-filter="reading">Reading</button>
+          <button class="fp px-2.5 py-1 rounded-full text-xs font-bold border border-slate-200 text-slate-600" data-filter="english">English</button>
+          <button class="fp px-2.5 py-1 rounded-full text-xs font-bold border border-slate-200 text-slate-600" data-filter="act">ACT</button>
+          <button class="fp px-2.5 py-1 rounded-full text-xs font-bold border border-slate-200 text-slate-600" data-filter="sat">SAT</button>
+        </div>
+        <button id="expandAll" class="w-full px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 mb-1.5">Show All Explanations</button>
+        <button id="resetProgress" class="w-full px-3 py-2 rounded-xl text-xs font-bold border border-red-200 text-red-600 hover:bg-red-50">Reset Progress</button>
+      </div>
+    </aside>
+    <div class="flex-1 min-w-0" id="questionMount"></div>
+  </div>
+</section>
+
+</main>
+
+<div class="max-w-5xl mx-auto px-4 pb-10">
+  <div class="bg-white rounded-2xl border border-slate-200 p-5">
+    <p class="text-xs text-slate-400 uppercase tracking-widest font-bold mb-3">Official Sources</p>
+    <ul class="space-y-1.5 text-sm">
+      <li><a href="https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/description-of-reading-test.html" target="_blank" rel="noopener" class="text-blue-600 hover:underline">ACT Reading Test Description</a></li>
+      <li><a href="https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/act-english-test-description.html" target="_blank" rel="noopener" class="text-blue-600 hover:underline">ACT English Test Description</a></li>
+      <li><a href="https://satsuite.collegeboard.org/sat/whats-on-the-test/reading-writing" target="_blank" rel="noopener" class="text-blue-600 hover:underline">College Board: SAT Reading and Writing</a></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const SK='actsat_v3';
+const DM={easy:{l:'Easy',c:'bg-green-100 text-green-800'},med:{l:'Medium',c:'bg-yellow-100 text-yellow-800'},hard:{l:'Hard',c:'bg-red-100 text-red-800'}};
+
+const questions=[
+// ── ACT READING (20) ──
+{id:'ar1',exam:'act',sec:'reading',num:1,diff:'med',type:'Main Idea',
+passage:'When the town converted the abandoned rail corridor into a walking path, many residents first treated the project as decorative rather than practical. Yet within months the path had become part of daily movement: students biked to school on it, older residents used it to avoid heavy traffic, and storefronts near its entrances began opening earlier to serve commuters. The mayor later called the path a beautification success, but the phrase missed the project\'s deeper achievement. It had not merely made the town more pleasant to look at; it had quietly changed how people occupied the town in the first place.',
+question:'The passage primarily emphasizes that the rail-corridor project',
+choices:{A:'failed to satisfy residents who wanted economic growth',B:'succeeded mainly because it looked attractive',C:'altered daily habits more than its early supporters expected',D:'was designed chiefly to reduce storefront competition'},
+answer:'C',explanation:'The final two sentences make the key move: the path\'s deeper achievement was changing how people used the town — bigger than beautification alone.'},
+
+{id:'ar2',exam:'act',sec:'reading',num:2,diff:'hard',type:'Inference',
+passage:'A museum curator writing about field sketches noted that visitors often prefer finished paintings because polished works seem authoritative. Sketches, by contrast, can appear tentative. But the curator argued that the sketch\'s uncertainty is not a weakness; it records the artist\'s thinking in motion, preserving decisions before they are hidden beneath completion. To study a sketch, then, is not simply to look at an unfinished object. It is to watch an artist choose.',
+question:'It can reasonably be inferred that the curator values sketches partly because they',
+choices:{A:'reveal artistic decision-making that finished works may conceal',B:'are always more emotionally powerful than completed paintings',C:'require less technical skill than polished works',D:'prove that museums should stop displaying finished paintings'},
+answer:'A',explanation:'The curator says sketches preserve decisions before completion hides them. A matches that. The others overreach or say things the passage never claims.'},
+
+{id:'ar3',exam:'act',sec:'reading',num:3,diff:'med',type:'Function',
+passage:'For decades, weather records from the lake were dismissed as too inconsistent for climate research. Different observers used different instruments, and some entries were missing entirely. Recently, however, researchers developed a method for weighting the entries according to reliability rather than discarding the collection outright. That change did more than rescue an imperfect archive. It also challenged a habit of thinking that messy evidence is the same thing as useless evidence.',
+question:'The final sentence serves primarily to',
+choices:{A:'introduce a new example unrelated to the archive',B:'state the broader implication of the researchers\' method',C:'argue that climate data should never be questioned',D:'show that the records were secretly accurate all along'},
+answer:'B',explanation:'The sentence zooms out from the lake archive to a larger lesson about messy evidence — a classic broader-implication move.'},
+
+{id:'ar4',exam:'act',sec:'reading',num:4,diff:'hard',type:'Tone',
+passage:'Reviewers once described the novelist\'s early work as disciplined to the point of severity. The later essays, though, are loose, amused, and willing to wander. Some critics take this shift as evidence that the writer became less rigorous with age. That conclusion mistakes flexibility for carelessness. The essays are wandering only in the way a skilled guide wanders: alert to detours, yet never ignorant of the destination.',
+question:'The author\'s attitude toward the novelist\'s later essays is best described as',
+choices:{A:'qualified admiration',B:'open resentment',C:'complete indifference',D:'reluctant embarrassment'},
+answer:'A',explanation:'The author defends the essays and praises their guided flexibility while acknowledging the apparent looseness critics notice. Admiring but nuanced = qualified admiration.'},
+
+{id:'ar5',exam:'act',sec:'reading',num:5,diff:'easy',type:'Detail',
+passage:'Marine biologists studying the Great Barrier Reef have documented what they call "coral bleaching events" — periods during which corals expel the algae living in their tissue, turning white. While popular accounts often describe bleached coral as dead, researchers point out that bleached coral is more precisely described as severely stressed. A bleached coral can recover if water temperatures drop and normal conditions return within a few weeks. Beyond that window, however, recovery becomes unlikely.',
+question:'According to the passage, a bleached coral is best understood as',
+choices:{A:'immediately and permanently dead',B:'under stress but capable of recovery under the right conditions',C:'adapting successfully to warmer temperatures',D:'a new species created by environmental change'},
+answer:'B',explanation:'The passage explicitly states that bleached coral is "severely stressed" and can recover if conditions improve in time. B matches exactly.'},
+
+{id:'ar6',exam:'act',sec:'reading',num:6,diff:'med',type:'Vocab in Context',
+passage:'The architect\'s renovation plan was described by colleagues as audacious. She proposed removing every interior load-bearing wall that structural engineering would allow, arguing that open floor plans were not merely a style preference but a philosophical statement about how work and community should interact. Critics called the plan reckless; supporters called it visionary. The debate settled, as such debates often do, only after construction finished.',
+question:'As used in the passage, "audacious" most nearly means',
+choices:{A:'poorly researched',B:'bold and daring',C:'technically complex',D:'financially irresponsible'},
+answer:'B',explanation:'The debate between "reckless" and "visionary" describes something bold and risk-taking. Audacious = bold and daring here.'},
+
+{id:'ar7',exam:'act',sec:'reading',num:7,diff:'hard',type:'Function',
+passage:'Jazz improvisation is often romanticized as pure spontaneity, but musicians describe a different reality. Improvisation draws constantly on practiced vocabulary — scale patterns, rhythmic phrases, harmonic substitutions — that players have internalized through repetition. The spontaneous feeling of improvisation is real; the emptiness it implies is not. What sounds like making something from nothing is usually making something from deep reserves of prepared possibility.',
+question:'The final sentence primarily functions to',
+choices:{A:'introduce a contradiction the passage leaves unresolved',B:'restate the opening claim without adding anything new',C:'clarify the relationship between improvisation\'s feeling and its actual process',D:'argue that jazz musicians are less talented than classical performers'},
+answer:'C',explanation:'The final sentence synthesizes the tension: the spontaneous feeling is real, but it emerges from deep preparation — not nothing. It clarifies the gap between perception and reality.'},
+
+{id:'ar8',exam:'act',sec:'reading',num:8,diff:'med',type:'Inference',
+passage:'When astronomers first proposed that dark matter might account for the unexpected rotation speeds of galaxies, the hypothesis faced significant resistance. The idea required accepting the existence of a substance that emitted no light and could not be detected directly — only inferred from its gravitational effects. Over subsequent decades, multiple independent lines of evidence pointed toward dark matter\'s presence, and the resistance gradually gave way to a provisional but broad scientific consensus.',
+question:'It can reasonably be inferred that the initial resistance to dark matter was based primarily on',
+choices:{A:'the inability to observe it directly',B:'competing evidence showing galaxies did not rotate unusually',C:'dark matter\'s proven inability to affect other objects',D:'a lack of mathematical models for gravitational effects'},
+answer:'A',explanation:'The passage says the idea required accepting something undetectable directly — only inferred. That inability to observe it is the clearest basis for resistance.'},
+
+{id:'ar9',exam:'act',sec:'reading',num:9,diff:'hard',type:'Main Idea',
+passage:'Economists studying price signals often note an underappreciated asymmetry: price increases communicate urgency much more efficiently than price decreases communicate safety. When a commodity grows scarce and expensive, producers and consumers worldwide adjust simultaneously without central coordination. When a commodity becomes abundant and cheap, however, the signal is often ignored or met with skepticism. This asymmetry partly explains why shortages tend to clear faster than surpluses.',
+question:'The passage primarily argues that',
+choices:{A:'price increases and decreases communicate information with equal effectiveness',B:'economists have failed to develop useful models of scarcity',C:'price signals for scarcity are more effective than price signals for abundance',D:'central coordination is necessary for markets to function'},
+answer:'C',explanation:'The passage\'s central claim is the asymmetry: price-increase signals work faster and more efficiently than price-decrease signals.'},
+
+{id:'ar10',exam:'act',sec:'reading',num:10,diff:'med',type:'Tone',
+passage:'Early reviews praised the company\'s device, calling it a breakthrough. Later assessments proved more measured. Analysts noted battery life below industry norms, repair costs exceeding competing models, and software that, while intuitive, offered few capabilities not already available elsewhere. The enthusiasm was not entirely mistaken; it was simply ahead of a device that had not yet finished catching up.',
+question:'The author\'s tone in the final sentence is best described as',
+choices:{A:'dismissive of early reviewers\' judgment',B:'sharply critical of the company\'s engineering',C:'nuanced, acknowledging merit in both early praise and later criticism',D:'fully endorsing the initial positive reviews'},
+answer:'C',explanation:'The final sentence says the enthusiasm wasn\'t "entirely mistaken," just premature. That balanced stance — neither endorsing nor dismissing — is nuanced.'},
+
+{id:'ar11',exam:'act',sec:'reading',num:11,diff:'easy',type:'Detail',
+passage:'In 1928, Alexander Fleming observed that mold growing on a bacterial culture plate was killing the surrounding bacteria. His observation eventually led to the development of penicillin. What is less often remembered is that Fleming spent years unable to interest colleagues in his discovery, partly because he could not produce the compound in large enough quantities to be clinically useful. The large-scale production problem was eventually solved by Howard Florey and Ernst Boris Chain over a decade later.',
+question:'According to the passage, what obstacle prevented Fleming\'s discovery from being immediately useful?',
+choices:{A:'He refused to share his findings with other researchers',B:'Colleagues were skeptical of antibiotics in principle',C:'He could not produce the compound in sufficient quantities',D:'The mold he observed was later found to be inactive'},
+answer:'C',explanation:'The passage directly states colleagues weren\'t interested "partly because he could not produce the compound in large enough quantities to be clinically useful."'},
+
+{id:'ar12',exam:'act',sec:'reading',num:12,diff:'med',type:'Main Idea',
+passage:'Medieval world maps, known as mappae mundi, are often dismissed as geographically inaccurate by modern viewers. But judging them against modern cartographic standards misunderstands their purpose. These maps were not navigation tools. They were theological and philosophical statements: visual arguments about the structure of history, the relationship between sacred and secular space, and humanity\'s place in a divinely ordered universe. Jerusalem typically appears at the center not because cartographers were confused about geography, but because they were expressing a world organized by spiritual significance rather than physical distance.',
+question:'The passage primarily argues that',
+choices:{A:'Medieval cartographers lacked the technology for accurate maps',B:'Mappae mundi should be understood as expressions of a worldview, not as geographic documents',C:'Modern maps are superior to medieval maps in every way',D:'Jerusalem was the most important city in medieval Europe for trade'},
+answer:'B',explanation:'The passage\'s main point is that mappae mundi are misunderstood when judged as geography — they are theological/philosophical statements, not navigation tools.'},
+
+{id:'ar13',exam:'act',sec:'reading',num:13,diff:'hard',type:'Inference',
+passage:'The novelist Marisol Vega gave very few interviews, and in those she gave, she consistently declined to interpret her own work. "If I could have said it in a sentence," she once told a journalist, "I would have written a sentence, not a novel." Critics have found her novels rich with ambiguity, and several have argued that her refusal to provide interpretive guidance was a deliberate artistic choice — a way of insisting that readers meet the text on its own terms.',
+question:'It can reasonably be inferred that Vega believed',
+choices:{A:'novels should be shorter and more direct',B:'authors who explain their work diminish the reading experience',C:'critics are better interpreters of literature than authors',D:'interviews are a waste of a writer\'s time'},
+answer:'B',explanation:'Vega\'s statement implies that a novel\'s meaning can\'t be reduced to a sentence. She declined to interpret her work as an artistic choice — the inference is that author explanation diminishes the reader\'s encounter with the text.'},
+
+{id:'ar14',exam:'act',sec:'reading',num:14,diff:'med',type:'Function',
+passage:'Emergency planners in coastal cities face a difficult trade-off between comprehensive evacuation planning and the logistical costs of preparing for low-probability events. New Orleans before 2005 illustrates this tension sharply: the city had published hurricane evacuation plans, but those plans assumed most residents had access to private vehicles, which a significant portion did not. When Hurricane Katrina made landfall, the gap between the published plan and the transportation reality became a crisis.',
+question:'The example of New Orleans primarily serves to',
+choices:{A:'argue that all coastal cities should have been better prepared for Katrina',B:'illustrate how a flawed assumption in an evacuation plan contributed to a crisis',C:'demonstrate that emergency planners always underestimate hurricane severity',D:'show that written evacuation plans are generally useless'},
+answer:'B',explanation:'The New Orleans example illustrates the specific point about how an incorrect assumption — all residents have cars — made even a published plan inadequate in practice.'},
+
+{id:'ar15',exam:'act',sec:'reading',num:15,diff:'hard',type:'Tone',
+passage:'The new water management protocol was introduced with considerable fanfare. Officials described it as a "transformative framework" that would permanently address regional water shortages. Three years later, the protocol has been quietly shelved. The region\'s water table stands at its lowest recorded level. The officials who praised the framework are now largely employed elsewhere.',
+question:'The tone of this passage is best described as',
+choices:{A:'openly celebratory of the protocol\'s ambition',B:'neutral and purely informative',C:'wryly critical, implying the official enthusiasm was misplaced',D:'deeply sympathetic to the difficulties facing water management officials'},
+answer:'C',explanation:'The contrast between the "fanfare" and "transformative framework" language and the failed outcome — capped by the pointed note that officials "are now largely employed elsewhere" — is wryly critical.'},
+
+{id:'ar16',exam:'act',sec:'reading',num:16,diff:'med',type:'Inference',
+passage:'Before the development of X-ray technology, physicians diagnosed internal conditions largely through touch, sound, and symptom history. A skilled doctor could detect fluid in the lungs by tapping the chest and listening to the resonance. These tactile and auditory techniques, developed over centuries, were largely abandoned once imaging technology became available. Some medical historians have noted that this shift, while clearly beneficial in many ways, may have contributed to a decline in certain diagnostic skills that required no equipment at all.',
+question:'It can reasonably be inferred that the medical historians mentioned in the passage',
+choices:{A:'believe X-ray technology has made modern medicine worse overall',B:'are nostalgic and wish to return to pre-modern techniques',C:'see both gains and losses in the transition to imaging-based diagnosis',D:'claim tactile diagnosis was more accurate than X-ray imaging'},
+answer:'C',explanation:'The historians note the shift was "clearly beneficial in many ways" but may have caused a skill decline — a balanced view acknowledging both gains and losses.'},
+
+{id:'ar17',exam:'act',sec:'reading',num:17,diff:'hard',type:'Function',
+passage:'The classical model of economic behavior assumed consumers always make decisions that maximize their own rational self-interest. Decades of behavioral economics research have shown this picture to be incomplete. People regularly pay more for an item at a convenient location than they would for the same item a short distance away. They leave tips at restaurants they will never visit again. They donate to strangers with no expectation of reciprocity. Rather than abandoning economic theory, behavioral economists have worked to incorporate these findings, producing models that account for convenience, social norms, and altruism alongside self-interest.',
+question:'The list of examples in the third sentence primarily serves to',
+choices:{A:'disprove the classical model entirely',B:'provide concrete evidence that human behavior deviates from pure rational self-interest',C:'argue that behavioral economics has failed to improve on older models',D:'illustrate that consumers are generally irrational and unpredictable'},
+answer:'B',explanation:'The examples give specific, concrete illustrations of behavior the classical model can\'t explain — deviation from pure rational self-interest.'},
+
+{id:'ar18',exam:'act',sec:'reading',num:18,diff:'hard',type:'Main Idea',
+passage:'Language revitalization efforts often focus on recording and preserving dying languages before the last fluent speakers pass away. This work is valuable, but linguists like Leanne Hinton have argued that recording is not the same as revitalization. A recorded language may be preserved but not spoken; documented but no longer alive in the mouths of a community. Genuine revitalization requires creating conditions for daily use: schools that teach the language, communities that value it, contexts in which speaking it feels natural rather than ceremonial.',
+question:'The passage primarily distinguishes between',
+choices:{A:'linguists who believe revitalization is possible and those who do not',B:'the preservation of a language and its active use within a living community',C:'the importance of recording versus documentation',D:'dying languages that can be saved and those that cannot'},
+answer:'B',explanation:'The passage\'s central contrast is between recording/preservation (the language exists) and genuine revitalization (the language is actually spoken daily by a community).'},
+
+{id:'ar19',exam:'act',sec:'reading',num:19,diff:'easy',type:'Vocab in Context',
+passage:'The choreographer was known for her spare aesthetic: minimal sets, no recorded music, dancers in plain clothing. Critics sometimes found this approach austere, but her defenders argued that it was instead disciplined — that stripping away decoration allowed the movement itself to carry the full weight of meaning.',
+question:'As used in the passage, "austere" most nearly means',
+choices:{A:'technically flawed',B:'excessively minimalist to the point of being cold or unwelcoming',C:'innovative and ahead of its time',D:'financially expensive despite its appearance'},
+answer:'B',explanation:'In context, "austere" is the critics\' word for the spare approach — implying it goes too far in removing warmth. The contrast with "disciplined" confirms austere = excessively bare or cold.'},
+
+{id:'ar20',exam:'act',sec:'reading',num:20,diff:'med',type:'Detail',
+passage:'The Mars Reconnaissance Orbiter, launched in 2005, carries instruments capable of detecting water ice just below the Martian surface. Scientists have used its data to map subsurface ice deposits at mid and high latitudes. One surprise from the mission was the discovery that some of these deposits are remarkably pure — containing water ice with relatively few soil contaminants — which could make them more useful as a resource for potential future human missions than previously expected.',
+question:'According to the passage, what was unexpected about some of the subsurface ice deposits discovered by the Mars Reconnaissance Orbiter?',
+choices:{A:'They were located closer to the equator than scientists had predicted',B:'They were purer in composition than previously expected',C:'They were too deep to be accessible for future missions',D:'They contained evidence of ancient liquid water'},
+answer:'B',explanation:'The passage specifically calls out the purity of the ice deposits as the "surprise" from the mission — fewer soil contaminants than expected.'},
+
+// ── SAT READING (20) ──
+{id:'sr1',exam:'sat',sec:'reading',num:21,diff:'med',type:'Central Idea',
+passage:'A recent study of urban trees found that neighborhoods with greater species diversity were less likely to lose large portions of their tree canopy during insect outbreaks. Researchers suggest that variety reduces the chance that a single pest can damage most of the trees in one area.',
+question:'Which choice best states the main idea of the text?',
+choices:{A:'Urban insects are becoming impossible to control in modern cities.',B:'Tree diversity may help protect urban canopies from widespread pest damage.',C:'Researchers now believe all tree species are equally resistant to insects.',D:'Cities should replace tree canopies with easier landscaping systems.'},
+answer:'B',explanation:'The passage\'s main claim is that greater species diversity reduces large-scale canopy loss during pest outbreaks. B matches that accurately.'},
+
+{id:'sr2',exam:'sat',sec:'reading',num:22,diff:'med',type:'Words in Context',
+passage:'In the article, the critic argues that the architect\'s use of glass was not ornamental. Instead, it was functional, allowing light to become an active material rather than a passive effect.',
+question:'As used in the text, "ornamental" most nearly means',
+choices:{A:'purely decorative',B:'structurally unstable',C:'historically inaccurate',D:'commercially successful'},
+answer:'A',explanation:'The contrast is between ornamental and functional. So ornamental here means decorative rather than serving a practical role.'},
+
+{id:'sr3',exam:'sat',sec:'reading',num:23,diff:'hard',type:'Inference',
+passage:'Historian Lila Moreno notes that several port cities adopted similar bookkeeping methods decades before formal trade alliances were signed. Moreno cautions against treating the later alliances as the beginning of cooperation; by the time those agreements appeared, merchants had already been acting as if shared standards were useful.',
+question:'Which choice best describes Moreno\'s view of the formal trade alliances?',
+choices:{A:'They created cooperation where none had existed before.',B:'They were less important than the bookkeeping methods themselves.',C:'They recognized patterns of cooperation that were already underway.',D:'They failed because merchants refused to follow them.'},
+answer:'C',explanation:'Moreno says the alliances should not be treated as the beginning of cooperation because merchants were already cooperating. So the alliances formalized an existing pattern.'},
+
+{id:'sr4',exam:'sat',sec:'reading',num:24,diff:'hard',type:'Rhetorical Synthesis',
+passage:'A student wants to emphasize that a scientist\'s findings changed agricultural policy only after local farmers tested the methods themselves.',
+question:'Choose the sentence that best accomplishes the student\'s goal.',
+choices:{A:'The scientist published the findings in a widely read journal.',B:'Local farmers were aware of agricultural policy debates for years.',C:'Policy shifted only after farmers\' own trials confirmed the findings in practice.',D:'The findings concerned irrigation methods in several neighboring regions.'},
+answer:'C',explanation:'The goal is to stress that policy changed only after farmers tested the methods themselves. C directly accomplishes that.'},
+
+{id:'sr5',exam:'sat',sec:'reading',num:25,diff:'med',type:'Command of Evidence',
+passage:'Sociologist Mark Cheng argues that the preference for large urban parks over smaller neighborhood green spaces reveals assumptions about who public space is for. Large parks, often located centrally, require transit access that many lower-income residents lack. Smaller neighborhood parks, despite serving more residents directly, receive less funding and prestige. Cheng concludes that equitable park policy would prioritize proximity over grandeur.',
+question:'Which finding, if true, would most directly support Cheng\'s conclusion?',
+choices:{A:'Large urban parks generate more tourism revenue than small neighborhood parks.',B:'Residents near smaller parks report higher wellbeing and park use than those near large central parks.',C:'Urban planners prefer large parks because they are easier to maintain per acre.',D:'Small parks in wealthy neighborhoods receive as much funding as large parks.'},
+answer:'B',explanation:'Cheng\'s conclusion is that proximity matters more than grandeur for equitable access. Evidence that residents near smaller parks actually use and benefit from them more directly supports that.'},
+
+{id:'sr6',exam:'sat',sec:'reading',num:26,diff:'med',type:'Data Interpretation',
+passage:'A study tracked homework time and test scores. Group A averaged 45 minutes per night and scored an average of 78. Group B averaged 90 minutes per night and scored an average of 76. Researchers noted that Group B\'s additional time came largely from re-reading textbooks rather than active practice.',
+question:'Based on the passage, what conclusion is best supported?',
+choices:{A:'Homework has no effect on academic performance under any circumstances.',B:'More homework time always leads to lower test scores.',C:'Time spent on homework matters less than the quality of study strategies used.',D:'Group A students were naturally more intelligent than Group B students.'},
+answer:'C',explanation:'Group B did more homework but scored similarly or slightly lower because they re-read rather than practiced actively. Strategy quality matters more than raw time.'},
+
+{id:'sr7',exam:'sat',sec:'reading',num:27,diff:'easy',type:'Transitions',
+passage:'The first movement of the symphony establishes a bright, assertive theme. _______, the second movement introduces a quieter, more introspective counterpart that complicates the earlier confidence.',
+question:'Which transition word or phrase most logically completes the sentence?',
+choices:{A:'Similarly',B:'In contrast',C:'As a result',D:'For example'},
+answer:'B',explanation:'The second movement "complicates" the first and introduces the opposite mood. "In contrast" signals this reversal.'},
+
+{id:'sr8',exam:'sat',sec:'reading',num:28,diff:'hard',type:'Words in Context',
+passage:'In her analysis of colonial-era trade records, the historian describes the merchant networks as remarkably plastic — able to reshape routes and partnerships in response to disrupted supply chains with a speed that formal institutions could rarely match.',
+question:'As used in the text, "plastic" most nearly means',
+choices:{A:'artificial or manufactured',B:'fragile and easily broken',C:'adaptable and capable of changing form',D:'rigid and rule-bound'},
+answer:'C',explanation:'The context makes clear that "plastic" describes the networks\' ability to "reshape" themselves quickly. Adaptable and capable of changing form fits.'},
+
+{id:'sr9',exam:'sat',sec:'reading',num:29,diff:'med',type:'Inference',
+passage:'Linguist Dana Ferris has noted that writing instructors often treat grammatical errors as uniformly problematic. Her research suggests distinguishing between "global errors," which genuinely impede reader comprehension, and "local errors," which readers typically decode without difficulty. Ferris argues that instructors who focus primarily on local errors may spend significant teaching time on corrections that provide little comprehension benefit.',
+question:'Which statement best describes the implication of Ferris\'s distinction?',
+choices:{A:'All grammatical errors should be corrected before a student\'s work is considered finished.',B:'Writing instruction would be more effective if it prioritized errors that actually disrupt understanding.',C:'Grammatical errors only matter in formal academic writing contexts.',D:'Instructors currently ignore global errors in favor of local ones.'},
+answer:'B',explanation:'Ferris argues focusing on local errors wastes time since they don\'t impede comprehension. The implication: prioritize global errors — those that actually disrupt understanding.'},
+
+{id:'sr10',exam:'sat',sec:'reading',num:30,diff:'hard',type:'Central Idea',
+passage:'The assumption that longer sentences indicate more sophisticated writing is pervasive in composition instruction, but it rarely survives contact with the best writers\' actual prose. Clarity requires that each sentence carry only as much as the reader can hold in working memory at once. A long sentence earns its length when it tracks a single sustained thought; it fails when it collapses several thoughts into syntactic weight without logical coherence. Brevity is not simplicity. Complexity is not sophistication.',
+question:'Which choice best states the central claim of the text?',
+choices:{A:'Short sentences are always preferable to long sentences in formal writing.',B:'Sophisticated writing is defined by sentence variety rather than sentence length.',C:'Writing quality depends on whether sentence length serves clarity, not on length alone.',D:'Composition instructors should stop teaching students to vary sentence structure.'},
+answer:'C',explanation:'The passage argues that length doesn\'t equal sophistication — what matters is whether the sentence earns its length by serving clarity. C captures that nuanced claim.'},
+
+{id:'sr11',exam:'sat',sec:'reading',num:31,diff:'med',type:'Central Idea',
+passage:'A team of archaeologists recently excavated a site in present-day Turkey where they found evidence of bread-making dating back approximately 14,400 years — predating the agricultural revolution by thousands of years. The discovery suggests that hunter-gatherers were making bread from wild grains long before farming became established, challenging the assumption that bread was a product of settled agricultural societies.',
+question:'Which choice best states the main idea of the text?',
+choices:{A:'Bread-making is more difficult than previously assumed.',B:'Hunter-gatherers were more culturally advanced than archaeologists believed.',C:'Archaeological evidence indicates that bread predates settled agriculture by millennia.',D:'The agricultural revolution began in present-day Turkey.'},
+answer:'C',explanation:'The passage\'s main point is that the discovery pushes back the origin of bread-making to before the agricultural revolution.'},
+
+{id:'sr12',exam:'sat',sec:'reading',num:32,diff:'med',type:'Words in Context',
+passage:'The professor\'s lectures were known for their density: she packed each hour with references, arguments, and counterarguments that students had to untangle afterward. Her course notes, by contrast, were remarkably lucid.',
+question:'As used in the text, "lucid" most nearly means',
+choices:{A:'lengthy and comprehensive',B:'clear and easy to understand',C:'informal and conversational',D:'technically precise'},
+answer:'B',explanation:'"Lucid" contrasts with "density" — the lectures were dense/complex, so the notes being "lucid" means they were clear and easy to understand.'},
+
+{id:'sr13',exam:'sat',sec:'reading',num:33,diff:'hard',type:'Command of Evidence',
+passage:'Researcher Tomoko Hayashi argues that urban noise pollution affects not just humans but also the communication and mating behavior of songbirds. Birds in noisier urban environments have been observed singing at higher pitches than their rural counterparts of the same species.',
+question:'Which finding, if true, would most directly support Hayashi\'s argument?',
+choices:{A:'Songbirds in zoos sing at similar pitches regardless of noise levels.',B:'Urban songbirds that sing at higher pitches mate at higher rates than lower-pitched urban birds.',C:'Noise levels in cities have increased by 20% over the past decade.',D:'Rural songbirds occasionally adapt their songs seasonally.'},
+answer:'B',explanation:'Hayashi argues noise affects mating behavior. Evidence that higher-pitched singing — the adaptation to noise — actually improves mating success directly supports that noise is shaping behavior.'},
+
+{id:'sr14',exam:'sat',sec:'reading',num:34,diff:'med',type:'Inference',
+passage:'Dr. Patel\'s research on sleep deprivation found that participants who slept fewer than six hours per night for two weeks rated their alertness levels as nearly normal, even as objective performance tests showed significant declines. Participants were largely unaware of their impairment.',
+question:'Which inference is best supported by the text?',
+choices:{A:'Participants in the study were deliberately misleading researchers.',B:'Self-reported alertness is an unreliable measure of actual cognitive performance.',C:'Six hours of sleep is sufficient for most adults.',D:'The objective performance tests used in the study were flawed.'},
+answer:'B',explanation:'The participants felt alert but performed poorly. This supports the inference that how alert someone reports feeling doesn\'t reliably reflect their actual cognitive function.'},
+
+{id:'sr15',exam:'sat',sec:'reading',num:35,diff:'hard',type:'Rhetorical Synthesis',
+passage:'A student is writing an essay arguing that digital literacy should be a core subject in schools. She wants to include a sentence that acknowledges a potential objection while maintaining her position.',
+question:'Which sentence best accomplishes her goal?',
+choices:{A:'"Digital literacy is an increasingly important skill in the modern economy."',B:'"Although some educators worry that digital literacy instruction takes time from traditional subjects, the skills it teaches are now inseparable from success in nearly every field."',C:'"Students in many countries already receive digital literacy training."',D:'"Traditional academic subjects remain valuable and should not be abandoned."'},
+answer:'B',explanation:'B directly acknowledges an objection ("some educators worry...") while immediately maintaining and supporting the student\'s position. That\'s the rhetorical move she wants to make.'},
+
+{id:'sr16',exam:'sat',sec:'reading',num:36,diff:'med',type:'Transitions',
+passage:'Some researchers have proposed using reflective surfaces on buildings and roads to cool cities by bouncing sunlight back into space. _______, initial studies suggest this approach could create uncomfortable glare and disrupt local ecosystems by altering light exposure patterns.',
+question:'Which transition best completes the sentence?',
+choices:{A:'Similarly',B:'In other words',C:'However',D:'As a result'},
+answer:'C',explanation:'The second sentence introduces a problem with the proposed solution — a contrast to the hopeful premise. "However" correctly signals this contrast.'},
+
+{id:'sr17',exam:'sat',sec:'reading',num:37,diff:'hard',type:'Words in Context',
+passage:'In his memoir, the diplomat describes the peace negotiations as fundamentally protracted — not because either side lacked the will to resolve the conflict, but because the issues at stake required exhaustive verification processes before either party would commit to final terms.',
+question:'As used in the text, "protracted" most nearly means',
+choices:{A:'controversial',B:'drawn out over a long period',C:'secretive',D:'poorly managed'},
+answer:'B',explanation:'The passage explains the negotiations took a long time because of extensive verification requirements. "Protracted" means extended over a long period.'},
+
+{id:'sr18',exam:'sat',sec:'reading',num:38,diff:'med',type:'Central Idea',
+passage:'Contrary to popular belief, the brain does not record memories the way a camera records video. Each time a memory is recalled, it is partially reconstructed — reassembled from fragments stored in different regions of the brain. This process of reconstruction makes memory vulnerable to distortion: the act of remembering can subtly alter what is remembered.',
+question:'Which choice best states the main idea of the text?',
+choices:{A:'Memories stored in different brain regions are frequently lost.',B:'Memory is an active reconstruction process that can introduce distortions.',C:'The brain\'s memory system is inferior to modern recording technology.',D:'Recalling a memory increases the chance it will be permanently forgotten.'},
+answer:'B',explanation:'The passage explains that memory is reconstructed each time it\'s recalled, making it vulnerable to distortion — an active process, not passive recording.'},
+
+{id:'sr19',exam:'sat',sec:'reading',num:39,diff:'hard',type:'Command of Evidence',
+passage:'Political scientist Nadia Ortega argues that low voter turnout in local elections, compared to national elections, is largely explained by the difficulty of obtaining information about local candidates and issues. Voters who engage with local politics, she contends, must seek out information actively rather than receiving it through mass media.',
+question:'Which evidence would most directly support Ortega\'s argument?',
+choices:{A:'Surveys showing that most citizens find national political issues more interesting than local ones.',B:'Data showing that cities with robust local news coverage have significantly higher local election turnout than those without.',C:'Studies finding that most people vote in national elections out of civic duty.',D:'Evidence that local election ballots are longer and more confusing than national ones.'},
+answer:'B',explanation:'Ortega argues difficulty finding information reduces local turnout. Evidence that strong local news (easy information access) correlates with higher turnout directly supports this.'},
+
+{id:'sr20',exam:'sat',sec:'reading',num:40,diff:'hard',type:'Cross-Text',
+passage:'<strong>Passage 1:</strong> Historian Adela Voss argues that the printing press was the primary driver of the Reformation, enabling the rapid spread of Luther\'s ideas in a way that previous religious dissidents could not achieve.<br><br><strong>Passage 2:</strong> While Voss\'s emphasis on the printing press is compelling, it risks overstating technology\'s role. Many historians now point to the particular social and economic conditions of early sixteenth-century Germany — widespread resentment of papal taxation, a newly literate merchant class — as necessary preconditions the press alone could not create.',
+question:'How would the author of Passage 2 most likely respond to Voss\'s argument?',
+choices:{A:'By agreeing that the printing press was the sole cause of the Reformation.',B:'By arguing that Voss has accurately identified the most important cause.',C:'By contending that Voss overstates technology and underweights social and economic factors.',D:'By claiming that Luther\'s ideas were not actually spread by the printing press.'},
+answer:'C',explanation:'Passage 2 directly says Voss "risks overstating technology\'s role" and points to social/economic conditions as necessary preconditions. That\'s precisely option C.'},
+
+// ── ACT ENGLISH (15) ──
+{id:'ae1',exam:'act',sec:'english',num:41,diff:'easy',type:'Punctuation – Introductory Phrase',
+passage:'After months of preparation<u class="hl">,</u> the team finally presented its proposal to the board of directors.',
+question:'Which choice is correct at the underlined portion?',
+choices:{A:'NO CHANGE (comma after "preparation")',B:'preparation the (no punctuation)',C:'preparation; the',D:'preparation: the'},
+answer:'A',explanation:'A comma after an introductory prepositional phrase is correct. A semicolon or colon would be wrong because the clause that follows is not being introduced as a list or second independent clause in that way.'},
+
+{id:'ae2',exam:'act',sec:'english',num:42,diff:'easy',type:'Pronouns – its vs. it\'s',
+passage:'The committee reviewed <u class="hl">it\'s</u> recommendations before the final vote.',
+question:'Which choice corrects the underlined word?',
+choices:{A:'NO CHANGE (it\'s)',B:'its',C:'its\'',D:'its\'s'},
+answer:'B',explanation:'"It\'s" = "it is." The sentence needs the possessive "its" (no apostrophe). Possessive pronouns never use apostrophes: its, hers, theirs, ours.'},
+
+{id:'ae3',exam:'act',sec:'english',num:43,diff:'med',type:'Subject-Verb Agreement',
+passage:'The collection of rare coins and antique stamps <u class="hl">were</u> auctioned at the estate sale.',
+question:'Which choice corrects the underlined verb?',
+choices:{A:'NO CHANGE (were)',B:'was',C:'have been',D:'are'},
+answer:'B',explanation:'The subject is "collection" (singular), not "coins and stamps." Intervening prepositional phrases don\'t change the subject. "Was" is correct for a singular subject.'},
+
+{id:'ae4',exam:'act',sec:'english',num:44,diff:'med',type:'Transitions',
+passage:'The new highway was designed to reduce commute times. <u class="hl">However,</u> construction is not expected to begin for another three years.',
+question:'Which choice provides the most appropriate transition?',
+choices:{A:'NO CHANGE (However)',B:'Therefore,',C:'Similarly,',D:'In addition,'},
+answer:'A',explanation:'The second sentence contrasts with the hopeful goal in the first (reduces times, but won\'t start for years). "However" signals contrast correctly. "Therefore" implies logical consequence; the others don\'t signal contrast.'},
+
+{id:'ae5',exam:'act',sec:'english',num:45,diff:'med',type:'Parallel Structure',
+passage:'The new policy requires all employees to submit timesheets weekly, to attend monthly check-ins, and <u class="hl">completing annual reviews</u>.',
+question:'Which choice corrects the underlined portion?',
+choices:{A:'NO CHANGE (completing annual reviews)',B:'to complete annual reviews',C:'the completion of annual reviews',D:'annual reviews completed'},
+answer:'B',explanation:'Parallel structure: the series uses "to submit" and "to attend," so the third item must also be "to complete." All three elements must match in grammatical form.'},
+
+{id:'ae6',exam:'act',sec:'english',num:46,diff:'easy',type:'Concision – Redundancy',
+passage:'The ancient ruins were old and <u class="hl">dating back to antiquity</u>.',
+question:'Which choice is most concise?',
+choices:{A:'NO CHANGE',B:'very old and ancient',C:'ancient',D:'old, ancient, and from a long time ago'},
+answer:'C',explanation:'"Ancient" already conveys great age. Adding "old and dating back to antiquity" is entirely redundant. C is concise and sufficient.'},
+
+{id:'ae7',exam:'act',sec:'english',num:47,diff:'med',type:'Dangling Modifier',
+passage:'<u class="hl">Running late for the meeting, the elevator</u> seemed to take forever.',
+question:'Which choice corrects the underlined portion?',
+choices:{A:'NO CHANGE',B:'Running late for the meeting, she felt the elevator',C:'The elevator, running late for the meeting,',D:'Running late, the meeting was delayed because the elevator'},
+answer:'B',explanation:'"Running late for the meeting" must modify the person who was late — not the elevator. B correctly makes a person (she) the subject immediately after the modifier.'},
+
+{id:'ae8',exam:'act',sec:'english',num:48,diff:'hard',type:'Sentence Placement',
+passage:'[1] Scientists have discovered that certain deep-sea fish can produce their own light. [2] This process, called bioluminescence, allows fish to attract prey in the darkness. [3] It has also been observed in some terrestrial insects. [4] The anglerfish is perhaps the most famous example, using a glowing lure to draw smaller fish within range.',
+question:'For logic and coherence, sentence 3 should be placed',
+choices:{A:'where it is now (after sentence 2)',B:'before sentence 1',C:'after sentence 4',D:'before sentence 2'},
+answer:'C',explanation:'Sentence 3 (bioluminescence in insects) is an aside that interrupts the focus on deep-sea fish. Placing it after sentence 4 keeps the marine examples together before branching out.'},
+
+{id:'ae9',exam:'act',sec:'english',num:49,diff:'hard',type:'Adding a Sentence',
+passage:'The museum\'s new exhibit on ancient Rome drew record crowds. The exhibit featured artifacts from the Roman Forum, including coins, pottery, and architectural fragments.',
+question:'The writer is considering adding: "Similar exhibits have been popular in other cities." Should this be added after the second sentence?',
+choices:{A:'Yes, because it provides context about the museum\'s competition.',B:'Yes, because it helps explain why the exhibit drew record crowds.',C:'No, because it distracts from the specific focus on this museum\'s exhibit.',D:'No, because it contradicts information given earlier.'},
+answer:'C',explanation:'The paragraph focuses on this specific exhibit. Adding information about other cities\' exhibits is a distraction from the paragraph\'s focus and doesn\'t help explain the record crowds.'},
+
+{id:'ae10',exam:'act',sec:'english',num:50,diff:'med',type:'Verb Tense',
+passage:'The researchers collected samples, analyzed the data, and then <u class="hl">are reporting</u> their findings to the conference.',
+question:'Which choice corrects the underlined verb?',
+choices:{A:'NO CHANGE (are reporting)',B:'reported',C:'will report',D:'reporting'},
+answer:'B',explanation:'"Collected" and "analyzed" are both simple past. "Reported" maintains tense consistency. "Are reporting" shifts to present tense without justification.'},
+
+{id:'ae11',exam:'act',sec:'english',num:51,diff:'med',type:'Colons vs. Semicolons',
+passage:'The study identified three key factors<u class="hl">;</u> diet, exercise, and sleep.',
+question:'Which choice correctly punctuates the underlined portion?',
+choices:{A:'NO CHANGE (semicolon)',B:'factors, diet',C:'factors: diet',D:'factors diet'},
+answer:'C',explanation:'A colon introduces a list that follows an independent clause. A semicolon connects two independent clauses — "diet, exercise, and sleep" is not an independent clause. A colon is correct here.'},
+
+{id:'ae12',exam:'act',sec:'english',num:52,diff:'hard',type:'Specific Support',
+passage:'Urban planners have begun incorporating more green space into city designs. Studies confirm the benefits of nature in cities.',
+question:'The writer wants to add a sentence with the most specific support for the claim that green space reduces urban heat. Which choice best accomplishes this?',
+choices:{A:'"Nature is important for human wellbeing."',B:'"A 2019 study found that neighborhoods with 30% tree cover had temperatures up to 8°F cooler than those without."',C:'"Many cities have tried different approaches to urban planning."',D:'"Green space is popular with residents of all ages."'},
+answer:'B',explanation:'The claim is that green space reduces urban heat. Choice B gives a specific statistic that directly supports that claim. The others are vague or off-topic.'},
+
+{id:'ae13',exam:'act',sec:'english',num:53,diff:'easy',type:'Who vs. Whom',
+passage:'The award was given to the scientist <u class="hl">who</u> had published the most papers that year.',
+question:'Which choice is correct at the underlined word?',
+choices:{A:'NO CHANGE (who)',B:'whom',C:'whose',D:'which'},
+answer:'A',explanation:'"Who" is correct because it functions as the subject of "had published." Use "who" as a subject (he/she published), "whom" as an object (given to him/her).'},
+
+{id:'ae14',exam:'act',sec:'english',num:54,diff:'med',type:'Comma Splice',
+passage:'The experiment produced unexpected results<u class="hl">,</u> the scientists were eager to investigate further.',
+question:'Which choice best corrects the underlined punctuation?',
+choices:{A:'NO CHANGE (comma only — comma splice)',B:'results; the',C:'results, but the',D:'results the'},
+answer:'B',explanation:'Two independent clauses can\'t be joined with just a comma (comma splice). A semicolon correctly joins two related independent clauses without changing meaning.'},
+
+{id:'ae15',exam:'act',sec:'english',num:55,diff:'easy',type:'Concision – Redundant Opener',
+passage:'<u class="hl">In conclusion and to summarize,</u> the data supports the hypothesis.',
+question:'Which is the most concise way to begin the sentence?',
+choices:{A:'NO CHANGE',B:'In conclusion,',C:'To summarize and conclude,',D:'In summary and in conclusion,'},
+answer:'B',explanation:'"In conclusion" and "to summarize" mean the same thing. Using both is redundant. "In conclusion" alone is concise and sufficient.'},
+
+// ── SAT WRITING (15) ──
+{id:'sw1',exam:'sat',sec:'english',num:56,diff:'easy',type:'Punctuation – Semicolons',
+passage:'The library expanded its digital collection<u class="hl">;</u> many patrons now access books through their phones.',
+question:'Which choice is correct at the underlined portion?',
+choices:{A:'NO CHANGE (semicolon)',B:'collection, many',C:'collection many',D:'collection: many'},
+answer:'A',explanation:'A semicolon correctly joins two related independent clauses. A comma alone (B) creates a comma splice. No punctuation (C) creates a run-on. A colon (D) would suggest the second clause directly explains or lists from the first in a more specific way.'},
+
+{id:'sw2',exam:'sat',sec:'english',num:57,diff:'med',type:'Pronoun Clarity',
+passage:'When the director met with the producer, <u class="hl">he</u> suggested revising the third act.',
+question:'Which choice best clarifies who made the suggestion?',
+choices:{A:'NO CHANGE (he — ambiguous)',B:'the director',C:'the producer',D:'they'},
+answer:'B',explanation:'"He" is ambiguous — it could refer to either person. Replacing it with "the director" eliminates the ambiguity. The SAT rewards clarity in pronoun reference.'},
+
+{id:'sw3',exam:'sat',sec:'english',num:58,diff:'med',type:'Transitions',
+passage:'The medication was effective in clinical trials. <u class="hl">Furthermore,</u> it had significant side effects that limited its use.',
+question:'Which transition is most logical at the underlined portion?',
+choices:{A:'NO CHANGE (Furthermore)',B:'However,',C:'Therefore,',D:'Similarly,'},
+answer:'B',explanation:'The second sentence introduces a contrasting fact (side effects limit use despite effectiveness). "However" signals contrast. "Furthermore" adds to the previous idea rather than contrasting it.'},
+
+{id:'sw4',exam:'sat',sec:'english',num:59,diff:'easy',type:'Punctuation – Colon for List',
+passage:'The recipe requires three ingredients<u class="hl">,</u> flour, eggs, and butter.',
+question:'Which choice correctly punctuates the underlined portion?',
+choices:{A:'NO CHANGE (comma)',B:'ingredients: flour',C:'ingredients; flour',D:'ingredients flour'},
+answer:'B',explanation:'When an independent clause is followed by a list, a colon is the correct punctuation. A comma alone is insufficient. A semicolon would require an independent clause to follow.'},
+
+{id:'sw5',exam:'sat',sec:'english',num:60,diff:'med',type:'Parallel Structure',
+passage:'The new system is faster, more reliable, and <u class="hl">costs less</u> than the previous one.',
+question:'Which choice corrects the underlined portion?',
+choices:{A:'NO CHANGE (costs less)',B:'less costly',C:'it is less expensive',D:'less in cost'},
+answer:'B',explanation:'The series uses adjectives: "faster" and "more reliable." The third item must also be an adjective: "less costly." "Costs less" is a verb phrase, breaking parallel structure.'},
+
+{id:'sw6',exam:'sat',sec:'english',num:61,diff:'med',type:'Punctuation – Nonessential Clause',
+passage:'The experiment<u class="hl">,</u> which lasted three weeks<u class="hl">,</u> produced inconclusive results.',
+question:'Which choice is correct for both underlined commas?',
+choices:{A:'NO CHANGE (commas on both sides)',B:'Remove both commas.',C:'Remove only the first comma.',D:'Replace first comma with a semicolon.'},
+answer:'A',explanation:'"Which lasted three weeks" is nonessential (nonrestrictive) — it can be removed without changing core meaning. Nonessential clauses require commas on both sides.'},
+
+{id:'sw7',exam:'sat',sec:'english',num:62,diff:'med',type:'Commonly Confused Words',
+passage:'The weather conditions significantly <u class="hl">effected</u> the outcome of the outdoor event.',
+question:'Which choice corrects the underlined word?',
+choices:{A:'NO CHANGE (effected)',B:'affected',C:'had an affect on',D:'was effective for'},
+answer:'B',explanation:'"Affect" is the verb (to influence); "effect" is usually the noun (a result). The sentence needs the verb: "affected the outcome."'},
+
+{id:'sw8',exam:'sat',sec:'english',num:63,diff:'easy',type:'Concision',
+passage:'The reason why she was late was <u class="hl">due to the fact that</u> her car broke down.',
+question:'Which choice is most concise?',
+choices:{A:'NO CHANGE',B:'because',C:'on account of the reason that',D:'owing to the reason'},
+answer:'B',explanation:'"Due to the fact that" is a wordy substitute for "because." Concision is a core SAT Writing principle: prefer the shortest option that maintains meaning.'},
+
+{id:'sw9',exam:'sat',sec:'english',num:64,diff:'hard',type:'Dangling Modifier',
+passage:'<u class="hl">Frustrated by the delays, the project timeline</u> was revised by the manager.',
+question:'Which choice corrects the underlined portion?',
+choices:{A:'NO CHANGE',B:'Frustrated by the delays, the manager revised the project timeline.',C:'The manager, being frustrated, had the project timeline revised.',D:'The project timeline, frustrated by the delays, was revised.'},
+answer:'B',explanation:'"Frustrated by the delays" must modify the person who was frustrated — the manager, not the project timeline. B correctly makes "the manager" the subject immediately after the modifier.'},
+
+{id:'sw10',exam:'sat',sec:'english',num:65,diff:'hard',type:'Transitions – Logical Relationship',
+passage:'Caffeine can improve short-term alertness. <u class="hl">As a result,</u> excessive consumption has been linked to anxiety and sleep disruption.',
+question:'Which transition is most logical?',
+choices:{A:'NO CHANGE (As a result)',B:'Nevertheless,',C:'In addition,',D:'For instance,'},
+answer:'B',explanation:'The second sentence presents a contrasting drawback, not a consequence of the first. "As a result" wrongly implies causation (alertness → anxiety). "Nevertheless" correctly signals a contrast or qualification.'},
+
+{id:'sw11',exam:'sat',sec:'english',num:66,diff:'hard',type:'Sentence Combining',
+passage:'Three sentences: "The study was conducted over five years." "It tracked 2,000 participants." "It examined the relationship between diet and cognitive decline."',
+question:'Which choice best combines these three sentences into one?',
+choices:{A:'The study, conducted over five years, tracked 2,000 participants and examined the relationship between diet and cognitive decline.',B:'The study was conducted over five years, it tracked 2,000 participants, it examined diet and cognitive decline.',C:'Conducted over five years and tracking 2,000 participants, the relationship between diet and cognitive decline was examined.',D:'The study was five years long; it tracked 2,000 participants; diet and cognitive decline was examined.'},
+answer:'A',explanation:'A cleanly combines all three elements. B is a run-on. C has a dangling modifier (the relationship didn\'t conduct the study). D is choppy and grammatically weak.'},
+
+{id:'sw12',exam:'sat',sec:'english',num:67,diff:'easy',type:'Apostrophes – Plural Possessive',
+passage:'The <u class="hl">students\'</u> essays were collected at the end of the period.',
+question:'Which choice is correct at the underlined word?',
+choices:{A:'NO CHANGE (students\')',B:'student\'s',C:'students',D:'students\'s'},
+answer:'A',explanation:'"Students" is plural. To show possession for a plural noun ending in -s, add only an apostrophe after the s: students\'. "Student\'s" indicates one student\'s essays.'},
+
+{id:'sw13',exam:'sat',sec:'english',num:68,diff:'med',type:'That vs. Which',
+passage:'The policy <u class="hl">that</u> was implemented last year reduced wait times significantly.',
+question:'Which choice is correct at the underlined word?',
+choices:{A:'NO CHANGE (that)',B:'which',C:'who',D:'whom'},
+answer:'A',explanation:'"That" introduces a restrictive (essential) clause — it identifies which specific policy we\'re discussing. "Which" introduces nonessential clauses (typically preceded by a comma). No comma precedes the clause here, so "that" is correct.'},
+
+{id:'sw14',exam:'sat',sec:'english',num:69,diff:'med',type:'Subject-Verb with Intervening Phrase',
+passage:'The results of the experiment <u class="hl">suggests</u> that the hypothesis was correct.',
+question:'Which choice corrects the underlined verb?',
+choices:{A:'NO CHANGE (suggests)',B:'suggest',C:'are suggesting',D:'have been suggesting'},
+answer:'B',explanation:'The subject is "results" (plural), not "experiment." The intervening prepositional phrase "of the experiment" doesn\'t change the subject. "Suggest" (plural verb) is correct.'},
+
+{id:'sw15',exam:'sat',sec:'english',num:70,diff:'hard',type:'Rhetorical Goal – Emphasis',
+passage:'A student is writing about challenges facing independent bookstores and wants to end her paragraph with a sentence emphasizing resilience.',
+question:'Which choice best accomplishes this goal?',
+choices:{A:'"Independent bookstores face many different types of challenges in today\'s market."',B:'"Some bookstores have closed in recent years."',C:'"Despite competition from online retailers, many independent bookstores have found loyal communities and adapted to survive."',D:'"It remains unclear whether independent bookstores will succeed in the long term."'},
+answer:'C',explanation:'C addresses the challenges (competition) while emphasizing adaptive resilience — exactly what the goal specifies. A is vague, B focuses on failure, D is uncertain rather than resilient.'}
+];
+
+const SK2='actsat_v3';
+function loadP(){try{return JSON.parse(localStorage.getItem(SK2))||{};}catch{return{};}}
+function saveP(p){try{localStorage.setItem(SK2,JSON.stringify(p));}catch{}}
+let progress=loadP();
+let pFilter='all',showAll=false;
+const wrongPicks={};
+
+function setSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('#navPills [data-section]').forEach(b=>{
+    const on=b.dataset.section===id;
+    b.className=on?'npill px-3.5 py-1.5 rounded-full text-sm font-bold bg-blue-600 text-white border border-blue-600':'npill px-3.5 py-1.5 rounded-full text-sm font-bold border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-blue-700';
+  });
+  if(id==='practice')renderQ();
+}
+document.querySelectorAll('#navPills [data-section]').forEach(b=>b.addEventListener('click',()=>setSection(b.dataset.section)));
+
+function filterQ(q){
+  if(pFilter==='all')return true;
+  if(pFilter==='reading')return q.sec==='reading';
+  if(pFilter==='english')return q.sec==='english';
+  if(pFilter==='act')return q.exam==='act';
+  if(pFilter==='sat')return q.exam==='sat';
+  return true;
+}
+
+function renderQ(){
+  const mount=document.getElementById('questionMount');
+  const vis=questions.filter(filterQ);
+  mount.innerHTML=vis.map(q=>{
+    const d=DM[q.diff];
+    const eb=q.exam==='act'?'bg-blue-100 text-blue-700':'bg-teal-100 text-teal-700';
+    const sb=q.sec==='reading'?'bg-slate-100 text-slate-600':'bg-purple-100 text-purple-700';
+    const fbStyle=showAll?'':'display:none';
+    const rows=Object.entries(q.choices).map(([k,v])=>`<button class="choice-btn w-full text-left px-4 py-3 rounded-xl border-2 border-slate-200 text-sm leading-relaxed text-slate-700 bg-white" data-q="${q.id}" data-c="${k}"><span class="font-extrabold mr-1">${k})</span>${v}</button>`).join('');
+    return`<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-4" id="card-${q.id}">
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<div class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-extrabold">${q.num}</div>
+<span class="rounded-full px-2.5 py-0.5 text-xs font-extrabold ${eb}">${q.exam.toUpperCase()}</span>
+<span class="rounded-full px-2.5 py-0.5 text-xs font-extrabold ${sb}">${q.sec==='reading'?'Reading':'English'}</span>
+<span class="rounded-full px-2.5 py-0.5 text-xs font-extrabold ${d.c}">${d.l}</span>
+<span class="text-slate-400 text-xs">${q.type}</span>
+</div>
+<div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-sm leading-relaxed text-slate-700 mb-3">${q.passage}</div>
+<p class="font-semibold text-sm text-slate-800 leading-relaxed mb-3">${q.question}</p>
+<div class="space-y-2 mb-3">${rows}</div>
+<div id="fb-${q.id}" style="${fbStyle}" class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+<p class="font-extrabold text-sm mb-1">Answer: <span class="text-blue-600">${q.answer}</span></p>
+<p class="text-slate-600 text-sm leading-relaxed">${q.explanation}</p>
+</div></div>`;
+  }).join('');
+  mount.querySelectorAll('.choice-btn').forEach(btn=>btn.addEventListener('click',()=>score(btn.dataset.q,btn.dataset.c)));
+  restoreState();
+  updateStats();
+}
+
+function score(qid,choice){
+  if(progress[qid])return;
+  const q=questions.find(x=>x.id===qid);
+  if(choice!==q.answer)wrongPicks[qid]=choice;
+  progress[qid]={result:choice===q.answer?'correct':'wrong',pick:choice};
+  saveP(progress);
+  applyState(q);
+  const fb=document.getElementById(`fb-${qid}`);
+  if(fb)fb.style.display='';
+  updateStats();
+}
+
+function applyState(q){
+  document.querySelectorAll(`[data-q="${q.id}"]`).forEach(btn=>{
+    btn.disabled=true;
+    btn.classList.remove('correct','wrong');
+    if(btn.dataset.c===q.answer)btn.classList.add('correct');
+    if(progress[q.id]?.result==='wrong'&&btn.dataset.c===progress[q.id].pick)btn.classList.add('wrong');
+  });
+}
+
+function restoreState(){
+  questions.forEach(q=>{
+    if(!progress[q.id])return;
+    applyState(q);
+    const fb=document.getElementById(`fb-${q.id}`);
+    if(fb)fb.style.display='';
+  });
+}
+
+function updateStats(){
+  const vis=questions.filter(filterQ);
+  const cor=vis.filter(q=>progress[q.id]?.result==='correct').length;
+  const ans=vis.filter(q=>progress[q.id]).length;
+  document.getElementById('scoreStat').textContent=`${cor} / ${vis.length}`;
+  document.getElementById('modeLabel').textContent=`${ans} answered`;
+  document.getElementById('meterFill').style.width=`${vis.length?(cor/vis.length)*100:0}%`;
+  const cat=(e,s)=>{
+    const qs=questions.filter(q=>q.exam===e&&q.sec===s);
+    const c=qs.filter(q=>progress[q.id]?.result==='correct').length;
+    return`${c}/${qs.length}`;
+  };
+  document.getElementById('actRStat').textContent=cat('act','reading');
+  document.getElementById('satRStat').textContent=cat('sat','reading');
+  document.getElementById('actEStat').textContent=cat('act','english');
+  document.getElementById('satEStat').textContent=cat('sat','english');
+}
+
+document.querySelectorAll('.fp').forEach(b=>{
+  b.addEventListener('click',()=>{
+    pFilter=b.dataset.filter;
+    document.querySelectorAll('.fp').forEach(p=>{p.className=p===b?'fp px-2.5 py-1 rounded-full text-xs font-bold bg-blue-600 text-white border border-blue-600':'fp px-2.5 py-1 rounded-full text-xs font-bold border border-slate-200 text-slate-600';});
+    renderQ();
+  });
+});
+
+document.getElementById('expandAll').addEventListener('click',()=>{
+  showAll=!showAll;
+  document.getElementById('expandAll').textContent=showAll?'Hide Explanations':'Show All Explanations';
+  renderQ();
+});
+
+document.getElementById('resetProgress').addEventListener('click',()=>{
+  if(!confirm('Reset all progress?'))return;
+  progress={};saveP(progress);
+  Object.keys(wrongPicks).forEach(k=>delete wrongPicks[k]);
+  renderQ();
+});
+
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset all progress?'))return;
+  progress={};saveP(progress);
+  Object.keys(wrongPicks).forEach(k=>delete wrongPicks[k]);
+  updateStats();
+});
+
+// Timer
+let timerSec=540,timerOn=false,timerInt=null;
+function fmtT(s){return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+function updT(){document.getElementById('timerDisplay').textContent=fmtT(timerSec);}
+document.getElementById('timerPreset').addEventListener('change',e=>{
+  timerSec=+e.target.value;
+  if(timerOn){clearInterval(timerInt);timerOn=false;document.getElementById('timerStart').textContent='Start';}
+  updT();
+});
+document.getElementById('timerStart').addEventListener('click',()=>{
+  if(timerOn){clearInterval(timerInt);timerOn=false;document.getElementById('timerStart').textContent='Start';}
+  else{
+    if(timerSec<=0)timerSec=+document.getElementById('timerPreset').value;
+    timerOn=true;document.getElementById('timerStart').textContent='Pause';
+    timerInt=setInterval(()=>{timerSec--;updT();if(timerSec<=0){clearInterval(timerInt);timerOn=false;document.getElementById('timerStart').textContent='Start';document.getElementById('timerDisplay').textContent='Time!';}},1000);
+  }
+});
+document.getElementById('timerReset').addEventListener('click',()=>{
+  clearInterval(timerInt);timerOn=false;document.getElementById('timerStart').textContent='Start';
+  timerSec=+document.getElementById('timerPreset').value;updT();
+});
+updT();updateStats();
+</script>
+</body>
+</html>
